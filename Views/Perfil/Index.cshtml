@@ -1,0 +1,39 @@
+﻿@model TallerAutomotrizAuth.Negocio.DTOs.PerfilDto
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h4 class="mb-0 fw-bold text-primary">Mi Perfil de Usuario</h4>
+            </div>
+            <div class="card-body p-4">
+                <dl class="row mb-4">
+                    <dt class="col-sm-4 text-muted">Nombre completo</dt>
+                    <dd class="col-sm-8 fw-semibold">@Model.NombreCompleto</dd>
+
+                    <dt class="col-sm-4 text-muted">Correo electrónico</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+
+                    <dt class="col-sm-4 text-muted">Rol asignado</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge @(Model.Rol == "Administrador" ? "bg-dark" : "bg-primary")">
+                            @Model.Rol
+                        </span>
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">Estado de cuenta</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge @(Model.Activo ? "bg-success" : "bg-danger")">
+                            @(Model.Activo ? "Activa" : "Deshabilitada")
+                        </span>
+                    </dd>
+                </dl>
+
+                <a asp-action="CambiarContrasena" class="btn btn-outline-primary">Cambiar mi contraseña</a>
+            </div>
+        </div>
+    </div>
+</div>

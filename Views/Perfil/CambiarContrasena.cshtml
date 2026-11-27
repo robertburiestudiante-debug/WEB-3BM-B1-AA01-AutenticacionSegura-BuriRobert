@@ -1,0 +1,46 @@
+﻿@model TallerAutomotrizAuth.Negocio.DTOs.CambiarContrasenaDto
+@{
+    ViewData["Title"] = "Cambiar Contraseña";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h4 class="card-title fw-bold text-primary mb-3">Cambiar Contraseña</h4>
+                <p class="text-muted small mb-4">Por seguridad, verifica tu contraseña actual antes de actualizarla.</p>
+
+                <form asp-action="CambiarContrasena" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="PasswordActual" class="form-label fw-semibold"></label>
+                        <input asp-for="PasswordActual" class="form-control" />
+                        <span asp-validation-for="PasswordActual" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="NuevaPassword" class="form-label fw-semibold"></label>
+                        <input asp-for="NuevaPassword" class="form-control" />
+                        <span asp-validation-for="NuevaPassword" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="ConfirmarNuevaPassword" class="form-label fw-semibold"></label>
+                        <input asp-for="ConfirmarNuevaPassword" class="form-control" />
+                        <span asp-validation-for="ConfirmarNuevaPassword" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Actualizar contraseña</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

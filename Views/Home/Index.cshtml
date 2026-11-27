@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="p-5 mb-4 bg-white rounded-3 border shadow-sm">
+    <div class="container-fluid py-3">
+        <h1 class="display-6 fw-bold text-primary">Sistema Web - Taller Automotriz</h1>
+        <p class="col-md-9 fs-5 text-muted">
+            Módulo integral de identidad, control de acceso basado en roles y recuperación segura de cuentas.
+        </p>
+        <hr class="my-4" />
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="alert alert-success d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div>
+                    <strong>Sesión activa:</strong> @User.Identity.Name
+                    <span class="badge bg-primary ms-2">
+                        @(User.IsInRole("Administrador") ? "Administrador" : "Cliente")
+                    </span>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-controller="Perfil" asp-action="Index" class="btn btn-primary btn-sm">Ir a Mi Perfil</a>
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <a asp-controller="Admin" asp-action="Index" class="btn btn-dark btn-sm">Panel de Administración</a>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="d-flex gap-2 flex-wrap">
+                <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">Iniciar sesión</a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary btn-lg">Crear cuenta de Cliente</a>
+            </div>
+        }
+    </div>
+</div>
